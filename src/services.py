@@ -44,8 +44,7 @@ class ExpensesServices:
 
     async def get(self, conditions: GetExpenses) -> list[Expenses]: ...
 
-    async def analyze_by_month(self, month: int):  # x-process-time: 0.04521512985229492
-        # Вложенная агрегация в JSON: { comment: { category_name: total_amount } }
+    async def analyze_by_month(self, month: int):
         base_agg = (
             select(
                 Expenses.comment.label("comment"),

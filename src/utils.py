@@ -1,4 +1,3 @@
-import enum
 from types import TracebackType
 from typing import NoReturn
 
@@ -19,7 +18,7 @@ def handle_error(
 def handle_error_message(
     error: SQLAlchemyError | str,
     status_code: int = status.HTTP_400_BAD_REQUEST,
-) -> NoReturn:  # pragma: no cover
+) -> NoReturn:
     msg = convert_sqlachemy_exception(error)
     raise HTTPException(status_code=status_code, detail=msg)
 
@@ -29,9 +28,3 @@ def convert_sqlachemy_exception(error: SQLAlchemyError | str) -> str:
     if isinstance(error, str):
         return error
     return str(error)
-
-
-class SubscribePlanEnum(enum.Enum):
-    TRIAL = "trial"
-    PRO = "pro"
-    MAX = "max"
